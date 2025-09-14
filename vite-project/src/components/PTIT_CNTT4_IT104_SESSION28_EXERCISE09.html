@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const numbers = [1, 2, 3, 4, 5, 6];
+        function myMap(array, callback) {
+            const result = [];
+            for (let i = 0; i < array.length; i++) {
+                result.push(callback(array[i]));
+            }
+            return result;
+        }
+        function double(num) {
+            return num * 2;
+        }
+        const newArray = myMap(numbers, double);
+        document.write("Kết quả: " + newArray);
+    </script>
+
+</body>
+</html>

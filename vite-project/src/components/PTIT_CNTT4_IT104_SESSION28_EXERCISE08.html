@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let numbers = [1, 2, 2, 3, 4, 5, 6];
+        function myFilter(array, searchValue, callback) {
+            let result = [];
+            for (let i = 0; i < array.length; i++) {
+                if (callback(array[i], searchValue)) {
+                    result.push(array[i]);
+                }
+            }
+            return result;
+        }
+        function isMatch(element, value) {
+            return element === value;
+        }
+        let result1 = myFilter(numbers, 2, isMatch);
+        let result2 = myFilter(numbers, 10, isMatch);
+        document.write("Kết quả 1 (tìm 2): " + result1 + "<br>");
+        document.write("Kết quả 2 (tìm 10): " + result2);
+    </script>
+
+</body>
+</html>
